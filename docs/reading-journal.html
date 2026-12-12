@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>읽고 남긴 글</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#252820;--paper:#faf9f5;--muted:#65675d;--line:#d5d5c9;--olive:#535e43;--serif:Batang,"AppleMyungjo","Noto Serif KR",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--olive);outline-offset:4px} a:hover .title,.row:hover strong,.read:hover{text-decoration:underline;text-underline-offset:.18em}
+.wrap{width:min(1040px,calc(100% - 96px));margin:auto}header{border-bottom:1px solid var(--ink);height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font:700 24px var(--serif);letter-spacing:-1.6px}.mark{width:24px;height:19px;display:inline-flex;gap:2px;align-items:flex-end}.mark i{display:block;height:100%;width:11px;background:var(--olive);border-radius:1px 5px 0 0;transform:skewY(10deg)}.mark i+i{transform:skewY(-10deg);border-radius:5px 1px 0 0}.nav,.read,.back{font-size:14px}.nav{border-bottom:1px solid;padding:4px 0}
+.feature{display:grid;grid-template-columns:1.14fr 1fr;gap:6%;align-items:center;padding:48px 0;border-bottom:1px solid var(--ink)}.kicker{font-size:13px;font-weight:700;color:var(--olive);letter-spacing:.03em}.kicker:before{content:"";width:22px;height:2px;background:var(--olive);display:inline-block;vertical-align:middle;margin-right:9px}.title,h1,h2,.row strong{font-family:var(--serif)}.title{font-size:clamp(34px,3.55vw,50px);line-height:1.33;letter-spacing:-.075em;margin:18px 0 12px;text-wrap:balance}.meta,time{font-size:13px;color:var(--muted)}.intro{max-width:42ch;font-size:16px;line-height:1.9;margin:22px 0 24px}.read{font-weight:bold}.read span{margin-left:8px}
+.art{position:relative;height:310px;overflow:hidden;display:grid;place-items:center;background:#e5e5d8;background-image:linear-gradient(132deg,#d7dacb,transparent 50%,#eeeeE4)}.book{position:relative;isolation:isolate;overflow:hidden;width:164px;height:233px;background:#273d41;border-radius:1px 3px 3px 1px;color:#f7eacb;transform:rotate(-9deg);box-shadow:1px 1px #ccc8b8,3px 3px #faf4dc,5px 5px #859083,10px 13px 16px #35403048,22px 23px 30px #35403026}.book:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1117,transparent 4%,#fff2 6%,transparent 8%);z-index:2}.book:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:21px;top:108px;background:repeating-radial-gradient(circle,transparent 0 6px,#c7ae77 7px 8px,transparent 9px 13px);transform:scaleX(.84)}.book b,.book small,.book em{position:absolute;left:20px}.book b{top:29px;font:32px var(--serif);letter-spacing:.04em}.book small{top:77px;font-size:10px}.book em{top:12px;font:9px Georgia,serif;letter-spacing:.2em}.sun{position:absolute;width:45px;height:45px;border-radius:50%;background:#d7a57b;bottom:25px;left:31px}
+.archive{scroll-margin-top:16px}.section-head{display:flex;align-items:baseline;gap:12px;margin:29px 0 6px}.section-head h2{margin:0;font-size:26px;letter-spacing:-.07em}.section-head small{font-size:13px;color:var(--muted)}.row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);gap:20px}.row strong{display:block;font-size:21px;letter-spacing:-.055em}.row .meta{display:block;margin-top:4px}.row time{font-variant-numeric:tabular-nums}footer{padding:26px 0 36px;font:14px var(--serif);color:var(--muted)}
+.detail{max-width:640px;margin:37px auto 60px}.back{color:var(--olive)}article h1{font-size:clamp(33px,4vw,48px);line-height:1.37;letter-spacing:-.07em;margin:12px 0 16px}.article-head{padding:42px 0 25px;border-bottom:1px solid var(--line)}article p{font-size:18px;line-height:1.95;margin:1.35em 0}.end{border-top:1px solid var(--ink);margin-top:40px;padding-top:20px;display:grid;gap:16px}.end a:last-child{font-family:var(--serif);font-size:20px}.end small{display:block;color:var(--muted);font:13px sans-serif;margin-bottom:6px}
+@media(max-width:720px){.wrap{width:calc(100% - 44px)}header{height:62px}.brand{font-size:21px}.feature{gap:18px;grid-template-columns:1fr auto;padding:32px 0}.copy{display:contents}.kicker,.feature .title,.feature .meta{grid-column:1;margin:0}.feature .title{font-size:32px;line-height:1.38}.feature .title br{display:none}.art{grid-column:2;grid-row:1/4;width:96px;height:140px}.book{scale:.49}.art .book{position:absolute}.intro,.read{grid-column:1/-1;margin:0}.intro{font-size:16px}.section-head{margin-top:24px}.row{gap:4px;grid-template-columns:1fr;padding:15px 0}.row strong{font-size:19px}.row time{font-size:12px}.detail{margin-top:24px}article p{font-size:17px;line-height:1.85}.article-head{padding:30px 0 22px}}
+</style>
+<div class="wrap"><header><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i></span>읽고 남긴 글</a><a class="nav" href="#archive">글 목록</a></header><main id="main"></main><footer>읽고 남긴 글</footer></div>
+<script>
+const posts=[
+['demian','다시 읽으니 싱클레어의 망설임이 보였다','데미안','헤르만 헤세','12. 08','처음 읽었을 때는 데미안이 하는 말마다 밑줄을 그었다. 이번에는 그 말을 듣고 집으로 돌아가는 싱클레어 쪽에 자꾸 눈이 갔다.',
+'예전에 읽던 책을 꺼내면 줄거리보다 먼저 보이는 게 있다. 내가 그어 둔 줄이다. 연필 자국이 유난히 진한 페이지를 펼쳐 놓고 한참을 봤다. 그때의 나는 누군가 단정하게 말해 주는 문장을 좋아했던 모양이다.',
+'이번에는 줄이 하나도 없는 대목에서 오래 멈췄다. 싱클레어가 마음속에 할 말을 잔뜩 품고도 입을 열지 못하는 순간들이었다. 어릴 때는 그가 조금만 더 용감했으면 했다. 지금 읽으니 말을 꺼낸 다음의 일을 이미 걱정하고 있었겠구나 싶었다.',
+'저녁에 책을 덮고 설거지를 하다 낮에 받은 연락이 생각났다. 대답을 미뤄 둔 메시지였다. 몇 줄 써 봤다가 지우고, 결국 아직 마음을 정하지 못했다고 짧게 보냈다. 답장은 생각보다 금방 왔다. 천천히 정하라는 말이었다.',
+'다음 날 다시 책상 앞에 앉아 그 페이지 귀퉁이에 날짜만 적었다. 오늘의 내가 어디에서 멈췄는지 정도는 남겨 두고 싶었다. 다음번에 이 책을 펼치면 또 전혀 다른 데서 시간을 보내게 될 것 같다.'],
+['stroll','산책을 마치고 같은 골목을 한 번 더 걸었다','산책자','로베르트 발저','11. 24','집 앞 세탁소의 간판이 바뀐 걸 오늘에야 알았다. 산책에 관한 책을 읽고 나니 늘 지나치던 골목에서 걸음이 조금 느려졌다.'],
+['kitchen','늦은 저녁, 부엌에 불을 켜는 마음','키친','요시모토 바나나','11. 13','이 책을 떠올리면 가장 먼저 냉장고 돌아가는 소리가 들린다. 조용한 밤에 그 작은 소리가 얼마나 든든한지 새삼 생각했다.'],
+['walden','내 방의 물건을 하나씩 세어 보다가','월든','헨리 데이비드 소로','10. 26','읽던 책을 놓을 자리가 없어 책상부터 치웠다. 서랍을 열 때마다 오래전에 잊어버린 물건들이 하나씩 나왔다.'],
+['little-prince','어른이 되어 여우의 대답을 기다렸다','어린 왕자','앙투안 드 생텍쥐페리','10. 07','어제와 같은 시간에 같은 벤치에 앉았다. 누군가를 기다리는 일이 어떻게 하루의 표정을 바꾸는지 조금은 알 것 같았다.']
+];
+const main=document.querySelector('main');
+const meta=p=>p[2]+' · '+p[3];
+const date=p=>'2026. '+p[4];
+const url=p=>'#review/'+p[0];
+let homeY=0,mode='';
+function render(){
+ const hash=location.hash,p=posts.find(x=>url(x)===hash);
+ if(mode==='home' && p)homeY=scrollY;
+ if(p){
+  mode='detail';document.title=p[1]+' | 읽고 남긴 글';
+  const next=posts[posts.indexOf(p)+1];
+  main.innerHTML='<div class="detail"><a class="back" href="#return">← 글 목록</a><article><div class="article-head"><div class="kicker">'+meta(p)+'</div><h1>'+p[1]+'</h1><time>'+date(p)+'</time></div>'+p.slice(5).map(s=>'<p>'+s+'</p>').join('')+'</article><div class="end"><a class="back" href="#return">← 글 목록</a>'+(next?'<a href="'+url(next)+'"><small>이전 독후감</small>'+next[1]+' →</a>':'')+'</div></div>';scrollTo(0,0);
+ }else{
+  const first=posts[0];mode='home';document.title='읽고 남긴 글';
+  main.innerHTML='<div class="feature"><div class="copy"><div class="kicker">최근 독후감</div><h1 class="title"><a href="'+url(first)+'">다시 읽으니 싱클레어의<br> 망설임이 보였다</a></h1><div class="meta">'+meta(first)+'　·　'+date(first)+'</div><p class="intro">'+first[5]+'</p><a class="read" href="'+url(first)+'">독후감 읽기 <span>→</span></a></div><div class="art" aria-hidden="true"><div class="book"><em>DEMIAN</em><b>데미안</b><small>헤르만 헤세</small><i class="sun"></i></div></div></div><section class="archive"><div class="section-head"><h2>지난 글</h2><small>4편</small></div>'+posts.slice(1).map(x=>'<a class="row" href="'+url(x)+'"><div><strong>'+x[1]+'</strong><span class="meta">'+meta(x)+'</span></div><time>'+date(x)+'</time></a>').join('')+'</section>';
+  if(hash==='#archive')document.querySelector('.archive').scrollIntoView();else scrollTo(0,hash==='#return'?homeY:0);
+ }
+}
+window.addEventListener('hashchange',render);render();
+</script>
+</html>
