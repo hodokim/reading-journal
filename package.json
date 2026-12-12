@@ -30,6 +30,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "playwright test"
   }
 }
