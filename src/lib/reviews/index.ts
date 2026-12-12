@@ -8,8 +8,8 @@ import remarkParse from 'remark-parse';
 import { toString } from 'mdast-util-to-string';
 
 const directory = path.join(process.cwd(), 'content', 'reviews');
-const fields = ['title', 'bookTitle', 'author', 'publishedAt', 'summary'] as const;
-type ReviewField = (typeof fields)[number];
+export const reviewFields = ['title', 'bookTitle', 'author', 'publishedAt', 'summary'] as const;
+type ReviewField = (typeof reviewFields)[number];
 
 export type Review = Record<ReviewField, string> & {
   slug: string;
@@ -21,7 +21,7 @@ export function reviewPath(slug: string) {
   return `/reviews/${slug}`;
 }
 
-function parseReview(file: string, source: string): Review {
+export function parseReview(file: string, source: string): Review {
   const slug = file.slice(0, -3);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error('파일명은 소문자 영문·숫자와 단어 사이 하이픈만 사용할 수 있습니다.');
@@ -35,7 +35,7 @@ function parseReview(file: string, source: string): Review {
     throw new Error('머리말은 키와 값으로 작성해야 합니다.');
   }
 
-  const values = fields.map((field) => {
+  const values = reviewFields.map((field) => {
     const value: unknown = Reflect.get(metadata, field);
     if (typeof value !== 'string' || !value.trim()) {
       throw new Error(`${field} 항목은 비어 있지 않은 문자열이어야 합니다.`);
