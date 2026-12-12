@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { fieldLabels, fieldLimits, validSlug, type Draft, type Field, type FieldErrors } from '@/lib/publishing/form';
 import styles from './writer.module.css';
 
@@ -14,8 +14,16 @@ export function ReviewEditor({ today, origin }: { today: string; origin: string 
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState('');
   const [publishedSlug, setPublishedSlug] = useState('');
+  const fieldToFocus = useRef<Field | undefined>(undefined);
   const locked = phase === 'saving' || Boolean(publishedSlug);
   const publishedUrl = publishedSlug ? `${origin}/reviews/${publishedSlug}` : '';
+
+  useEffect(() => {
+    if (phase === 'failed' && fieldToFocus.current) {
+      document.getElementById(fieldToFocus.current)?.focus();
+      fieldToFocus.current = undefined;
+    }
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'waiting' || !publishedUrl) return;
@@ -53,11 +61,10 @@ export function ReviewEditor({ today, origin }: { today: string; origin: string 
   }, [phase, publishedUrl]);
 
   function showFailure(text: string, fields: FieldErrors = {}) {
+    fieldToFocus.current = (Object.keys(fieldLabels) as Field[]).find((field) => fields[field]);
     setErrors(fields);
     setMessage(text);
     setPhase('failed');
-    const first = (Object.keys(fieldLabels) as Field[]).find((field) => fields[field]);
-    if (first) requestAnimationFrame(() => document.getElementById(first)?.focus());
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {

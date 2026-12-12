@@ -16,7 +16,9 @@ async function signInForTest(context: BrowserContext, githubUserId: string) {
 }
 
 test('로그인 전·다른 계정·다른 출처에서는 발행할 수 없다', async ({ context, page }) => {
-  await page.goto('/admin/write');
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: '글쓰기' }).click();
+  await expect(page).toHaveURL('/admin/write');
   await expect(page.getByRole('button', { name: 'GitHub로 로그인' })).toBeVisible();
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   const signup = await context.request.post('/api/reviews', { data: draft, headers: originHeaders });

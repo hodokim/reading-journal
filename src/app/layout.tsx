@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const writerHref = process.env.VERCEL ? new URL('/admin/write', siteUrl).href : '/admin/write';
   return (
     <html lang="ko">
       <body>
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link className="archiveLink" href="/#archive">글 목록</Link>
           </header>
           <main id="main">{children}</main>
-          <footer>{siteName}</footer>
+          <footer className="siteFooter">
+            <span>{siteName}</span>
+            <Link className="writerLink" href={writerHref} prefetch={false}>글쓰기</Link>
+          </footer>
         </div>
       </body>
     </html>
