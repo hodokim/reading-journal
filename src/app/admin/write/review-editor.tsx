@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useDeferredValue, useEffect, useRef, useState, type FormEvent } from 'react';
 import { fieldLabels, fieldLimits, validSlug, type Draft, type Field, type FieldErrors } from '@/lib/publishing/form';
+import { ReviewBody } from '../../review-body';
 import styles from './writer.module.css';
 
 type Phase = 'draft' | 'saving' | 'waiting' | 'delayed' | 'published' | 'failed';
@@ -21,6 +22,7 @@ export function ReviewEditor({ today, origin, publishingUnavailable }: {
   const fieldToFocus = useRef<Field | undefined>(undefined);
   const locked = phase === 'saving' || Boolean(publishedSlug);
   const publishedUrl = publishedSlug ? `${origin}/reviews/${publishedSlug}` : '';
+  const previewBody = useDeferredValue(draft.body);
 
   useEffect(() => {
     if (phase === 'failed' && fieldToFocus.current) {
@@ -113,13 +115,19 @@ export function ReviewEditor({ today, origin, publishingUnavailable }: {
             <div className={styles.field} key={field}>
               <label htmlFor={field}>{fieldLabels[field]}</label>
               {field === 'body' || field === 'summary'
-                ? <textarea {...shared} rows={field === 'body' ? 12 : 3} />
+                ? <textarea {...shared} rows={field === 'body' ? 8 : 3} />
                 : <input {...shared} type={field === 'publishedAt' ? 'date' : 'text'}
                     spellCheck={field === 'slug' ? false : undefined} />}
               {field === 'slug' && <small id="slug-preview">
                 {validSlug.test(draft.slug) ? `${origin}/reviews/${draft.slug}` : '소문자 영문, 숫자, 하이픈을 사용해 주세요.'}
               </small>}
               {errors[field] && <small className={styles.error} id={`${field}-error`}>{errors[field]}</small>}
+              {field === 'body' && <section className={styles.preview} aria-label="본문 미리보기">
+                <p className={styles.previewLabel}>미리보기</p>
+                {previewBody.trim()
+                  ? <ReviewBody content={previewBody} />
+                  : <p className={styles.previewHint}>본문을 입력하면 여기에 표시됩니다.</p>}
+              </section>}
             </div>
           );
         })}

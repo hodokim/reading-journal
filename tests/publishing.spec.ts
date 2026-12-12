@@ -41,7 +41,7 @@ test('날짜 검증과 동시 발행·중복·응답 유실 처리', async ({ co
   expect(concurrent.map(response => response.status()).sort()).toEqual([200, 201]);
   expect(await concurrent[0].json()).toEqual(await concurrent[1].json());
   expect((await submit({ ...draft, body: '다른 글' })).status()).toBe(409);
-  const retry = { ...draft, slug: 'lost-response' };
+  const retry = { ...draft, slug: 'lost-response', body: '## ddd' };
   expect((await submit(retry)).status()).toBe(502);
   expect((await submit(retry)).status()).toBe(200);
 });
@@ -55,11 +55,16 @@ test('모바일에서 입력 오류를 고치고 저장과 사이트 반영을 �
   await page.getByLabel('독후감 제목').fill(draft.title);
   await page.getByLabel('영구 주소').fill('Invalid');
   await page.getByLabel('검색용 요약').fill(draft.summary);
-  await page.getByLabel('마크다운 본문').fill(draft.body);
+  const markdown = '## ddd\n\n**굵은 글씨**\n\n- 목록';
+  await page.getByLabel('마크다운 본문').fill(markdown);
+  const preview = page.getByRole('region', { name: '본문 미리보기' });
+  await expect(preview.getByRole('heading', { level: 2, name: 'ddd' })).toBeVisible();
+  await expect(preview.locator('strong')).toHaveText('굵은 글씨');
+  await expect(preview.getByRole('listitem')).toHaveText('목록');
   await page.getByRole('button', { name: '발행', exact: true }).click();
   await expect(page.getByLabel('영구 주소')).toBeFocused();
   await expect(page.getByLabel('영구 주소')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByLabel('마크다운 본문')).toHaveValue(draft.body);
+  await expect(page.getByLabel('마크다운 본문')).toHaveValue(markdown);
 
   let deployed = false;
   await page.route('**/reviews/ui-check', route => route.fulfill(deployed ? {

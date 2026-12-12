@@ -50,9 +50,13 @@ export function parseReview(file: string, source: string): Review {
   }
 
   const body = sections[2].trim();
-  const first = unified().use(remarkParse).parse(body).children[0];
-  const excerpt = first?.type === 'paragraph' ? toString(first, { includeHtml: false }).trim() : '';
-  if (!excerpt) throw new Error('본문은 텍스트가 있는 일반 문단으로 시작해야 합니다.');
+  const blocks = unified().use(remarkParse).parse(body).children;
+  const textBlocks = blocks
+    .filter((block) => block.type !== 'definition')
+    .map((block) => ({ type: block.type, text: toString(block, { includeHtml: false }).trim() }))
+    .filter(({ text }) => text);
+  const excerpt = (textBlocks.find(({ type }) => type === 'paragraph') ?? textBlocks[0])?.text;
+  if (!excerpt) throw new Error('본문에 제목이나 문장 등 표시할 내용을 입력해 주세요.');
   return { slug, title, bookTitle, author, publishedAt, summary, body, excerpt };
 }
 

@@ -17,6 +17,14 @@
   font: inherit;
 }
 .field textarea { resize: vertical; }
+.preview {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.previewLabel { margin: 0 0 8px; color: var(--accent); font-size: 14px; font-weight: 700; }
+.previewHint { margin: 0; color: var(--muted); font-size: 14px; }
 .field small { color: var(--muted); }
 .field small.error, .error { color: #952b29; }
 .primary, .secondary {

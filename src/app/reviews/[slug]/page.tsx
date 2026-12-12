@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Markdown from 'react-markdown';
 import { getReviews, reviewPath } from '@/lib/reviews';
+import { ReviewBody } from '../../review-body';
 import { ReturnLink } from '../../review-navigation';
 import styles from '../../reader.module.css';
 
@@ -48,9 +48,7 @@ export default async function ReviewPage({ params }: Props) {
           <h1>{review.title}</h1>
           <time dateTime={review.publishedAt}>{review.publishedAt.replaceAll('-', '. ')}</time>
         </header>
-        <div className={styles.prose}>
-          <Markdown skipHtml components={{ h1: 'h2' }}>{review.body}</Markdown>
-        </div>
+        <ReviewBody content={review.body} />
       </article>
       <nav className={styles.end} aria-label="독후감 탐색">
         <ReturnLink className={styles.back} />
