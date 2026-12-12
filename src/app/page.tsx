@@ -18,7 +18,7 @@ export default async function Home() {
     <>
       <RestoreReviewPosition />
       <section className={styles.feature} id={archive.length ? undefined : 'archive'}>
-        <div className={styles.featureCopy}>
+        <div>
           <div className={styles.kicker}>최근 독후감</div>
           <h1 className={styles.title}><ReviewLink href={latestPath} id="latest-title">{latest.title}</ReviewLink></h1>
           <div className={styles.meta}>

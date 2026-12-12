@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import '@fontsource/noto-serif-kr/600.css';
 import { indexable, siteDescription, siteName, siteUrl } from './site';
 import './globals.css';
 
