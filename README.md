@@ -52,4 +52,23 @@ npm start
 
 [요구사항](docs/01-요구사항-정의서.md) · [기능](docs/02-기능-정의서.md) · [화면](docs/03-화면-정의서.md) · [작업 지침](AGENTS.md)
 
-웹 글쓰기는 2단계에서 구현할 예정입니다. 현재는 마크다운을 직접 추가해 글을 관리합니다.
+## 작성자 로그인과 웹 발행
+
+[작성자 화면](https://reading-journal-blue.vercel.app/admin/write)에서 GitHub로 로그인합니다. 서버에서 지정한 작성자 계정만 글을 발행할 수 있습니다. 발행하면 `main`에 마크다운 파일이 커밋되고 Vercel이 새 배포를 시작합니다. 저장에 성공하고 운영 주소에서 본문이 확인되면 읽기 링크가 나타납니다.
+
+운영 환경에서는 다음 설정이 필요합니다.
+
+1. GitHub **Settings → Developer settings → OAuth Apps**에서 앱을 등록합니다. 홈페이지는 운영 주소, 콜백은 `https://reading-journal-blue.vercel.app/api/auth/callback/github`입니다.
+2. 같은 GitHub 소유자 계정에서 `hodokim/reading-journal` 하나만 선택해 **Contents: Read and write** 권한을 가진 fine-grained 토큰을 만듭니다. 이 토큰으로 만든 커밋의 작성자가 Vercel Hobby 프로젝트의 소유자와 연결되어 있어야 자동 배포가 됩니다.
+3. Vercel 프로젝트 **Settings → Environment Variables**의 Production에 아래 값을 등록하고 다시 배포합니다. 로그인용 비밀값과 GitHub 쓰기 토큰은 서버에서만 사용합니다.
+
+| 이름 | 값 |
+|---|---|
+| `SITE_URL`, `AUTH_URL` | `https://reading-journal-blue.vercel.app` |
+| `AUTH_SECRET` | 서버 세션 서명을 위한 무작위 비밀값. `npx auth secret`으로 생성할 수 있습니다. |
+| `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth App의 Client ID와 Client Secret |
+| `JOURNAL_OWNER_GITHUB_ID` | `57591576` (hodokim의 GitHub 사용자 ID) |
+| `JOURNAL_GITHUB_REPOSITORY` | `hodokim/reading-journal` |
+| `JOURNAL_GITHUB_TOKEN` | 2번에서 만든 저장소 전용 토큰 |
+
+로컬에서 실제 GitHub 로그인을 확인하려면 별도의 OAuth App을 등록하고 `AUTH_URL`과 `SITE_URL`을 로컬 원점으로 지정합니다. Playwright 발행 테스트는 테스트 세션과 가짜 GitHub 응답을 사용합니다. 테스트를 실행해도 GitHub 저장소에 커밋이 생기지 않습니다.
