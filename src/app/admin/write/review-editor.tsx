@@ -6,7 +6,11 @@ import styles from './writer.module.css';
 
 type Phase = 'draft' | 'saving' | 'waiting' | 'delayed' | 'published' | 'failed';
 
-export function ReviewEditor({ today, origin }: { today: string; origin: string }) {
+export function ReviewEditor({ today, origin, publishingUnavailable }: {
+  today: string;
+  origin: string;
+  publishingUnavailable?: string;
+}) {
   const [draft, setDraft] = useState<Draft>({
     bookTitle: '', author: '', title: '', slug: '', publishedAt: today, summary: '', body: '',
   });
@@ -69,7 +73,7 @@ export function ReviewEditor({ today, origin }: { today: string; origin: string 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (locked) return;
+    if (locked || publishingUnavailable) return;
     setPhase('saving');
     setErrors({});
     setMessage('');
@@ -120,7 +124,12 @@ export function ReviewEditor({ today, origin }: { today: string; origin: string 
           );
         })}
         <p>발행하면 글 원본이 공개 GitHub 저장소에 저장됩니다.</p>
-        <button className={styles.primary}>{phase === 'failed' ? '다시 시도' : '발행'}</button>
+        {publishingUnavailable && <p role="status" id="publishing-unavailable">{publishingUnavailable}</p>}
+        <button
+          className={styles.primary}
+          disabled={Boolean(publishingUnavailable)}
+          aria-describedby={publishingUnavailable ? 'publishing-unavailable' : undefined}
+        >{phase === 'failed' ? '다시 시도' : '발행'}</button>
       </fieldset>
       <div className={styles.status} role="status">
         {phase === 'saving' && <p>GitHub에 저장 중입니다.</p>}

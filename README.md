@@ -67,8 +67,10 @@ npm start
 | `SITE_URL`, `AUTH_URL` | `https://reading-journal-blue.vercel.app` |
 | `AUTH_SECRET` | 서버 세션 서명을 위한 무작위 비밀값. `npx auth secret`으로 생성할 수 있습니다. |
 | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth App의 Client ID와 Client Secret |
-| `JOURNAL_OWNER_GITHUB_ID` | `57591576` (hodokim의 GitHub 사용자 ID) |
-| `JOURNAL_GITHUB_REPOSITORY` | `hodokim/reading-journal` |
+| `JOURNAL_OWNER_GITHUB_ID` | 생략 시 `57591576` (hodokim의 GitHub 사용자 ID) |
+| `JOURNAL_GITHUB_REPOSITORY` | 생략 시 `hodokim/reading-journal` |
 | `JOURNAL_GITHUB_TOKEN` | 2번에서 만든 저장소 전용 토큰 |
+
+작성자로 로그인하면 발행 설정과 관계없이 글을 입력할 수 있습니다. 토큰이 비어 있으면 화면에 필요한 변수 이름을 표시하고 발행 버튼을 비활성화합니다.
 
 로컬에서 실제 GitHub 로그인을 확인하려면 별도의 OAuth App을 등록하고 `AUTH_URL`과 `SITE_URL`을 로컬 원점으로 지정합니다. Playwright 발행 테스트는 테스트 세션과 가짜 GitHub 응답을 사용합니다. 테스트를 실행해도 GitHub 저장소에 커밋이 생기지 않습니다.

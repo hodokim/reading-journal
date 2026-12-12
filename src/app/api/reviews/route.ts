@@ -1,5 +1,5 @@
 import { auth } from '@/auth';
-import { oauthConfigured, publisherConfig } from '@/lib/publishing/config';
+import { isJournalOwner, oauthConfigured, publisherSetup } from '@/lib/publishing/config';
 import { readDraft, serializeDraft } from '@/lib/publishing/draft';
 import { publishReview } from '@/lib/publishing/github';
 import { siteUrl } from '../../site';
@@ -14,11 +14,11 @@ export async function POST(request: Request) {
 
   const session = await auth();
   if (!session) return reply({ message: 'GitHub로 로그인해 주세요.' }, 401);
-  const config = publisherConfig();
-  if (!config) return reply({ message: '발행 설정을 확인해 주세요.' }, 503);
-  if (session.githubUserId !== config.ownerId || request.headers.get('origin') !== siteUrl.origin) {
+  if (!isJournalOwner(session.githubUserId) || request.headers.get('origin') !== siteUrl.origin) {
     return reply({ message: '이 요청에는 발행 권한이 없습니다.' }, 403);
   }
+  const setup = publisherSetup();
+  if ('message' in setup) return reply({ message: setup.message }, 503);
   if (request.headers.get('content-type')?.split(';')[0]?.trim() !== 'application/json') {
     return reply({ message: '요청 형식이 올바르지 않습니다.' }, 400);
   }
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     return reply({ message: '입력 내용을 확인해 주세요.', errors: draft.errors }, 400);
   }
   try {
-    const result = await publishReview(config, draft.slug, draft.source);
+    const result = await publishReview(setup.config, draft.slug, draft.source);
     if (result.status === 'conflict') {
       const message = '이미 사용 중인 주소입니다. 다른 주소를 입력해 주세요.';
       return reply({ message, errors: { slug: message } }, 409);

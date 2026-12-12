@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { auth, signIn, signOut } from '@/auth';
-import { oauthConfigured, publisherConfig } from '@/lib/publishing/config';
+import { isJournalOwner, oauthConfigured, publisherSetup } from '@/lib/publishing/config';
 import { siteUrl } from '../../site';
 import { ReviewEditor } from './review-editor';
 import styles from './writer.module.css';
@@ -28,8 +28,8 @@ export default async function WritePage({ searchParams }: {
   const { error } = await searchParams;
   const configured = oauthConfigured();
   const session = configured ? await auth() : null;
-  const config = publisherConfig();
-  const owner = session && config && session.githubUserId === config.ownerId;
+  const owner = isJournalOwner(session?.githubUserId);
+  const setup = owner ? publisherSetup() : null;
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(new Date());
@@ -49,9 +49,13 @@ export default async function WritePage({ searchParams }: {
           <form className={styles.account} action={logout}>
             <button className={styles.secondary}>{owner ? '로그아웃' : '다른 계정으로 로그인'}</button>
           </form>
-          {!config ? <p>발행 설정을 확인해 주세요.</p> : !owner ? (
+          {!owner ? (
             <p role="alert">이 계정에는 작성 권한이 없습니다.</p>
-          ) : <ReviewEditor today={today} origin={siteUrl.origin} />}
+          ) : <ReviewEditor
+            today={today}
+            origin={siteUrl.origin}
+            publishingUnavailable={setup && 'message' in setup ? setup.message : undefined}
+          />}
         </>
       )}
     </section>
